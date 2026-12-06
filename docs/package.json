@@ -44,7 +44,7 @@
     "hast-util-from-html": "^2.1.0",
     "@xmldom/xmldom": "^0.9.12",
     "compression": "^1.8.2",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "source-map-js": "^1.2.2",
     "mermaid": {
       "uuid": "^11.1.1"
