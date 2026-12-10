@@ -69,5 +69,19 @@ XRAY-1172638 - CVE-2026-133949 (pip 25.1.1)
 - Re-check when the scanned environment reports pip >= 26.2.2: at that point this entry should
   be removed rather than carried forward.
 
+XRAY-1198291 - CVE-2026-147505 (diff / jsdiff 9.0.0)
+- Uncontrolled recursion in jsdiff's applyPatches(): a crafted multi-file patch with thousands
+  of hunks exhausts the call stack (DoS). Reachable only by passing attacker-controlled patch
+  text to the patch-APPLYING API.
+- NOT REACHABLE in mcps/filesystem-mcp-server: diff is a direct runtime dependency but is used
+  only to GENERATE diffs for edit previews via createTwoFilesPatch
+  (src/adapters/filesystem/lib.ts, src/adapters/s3/lib.ts). The server never calls applyPatches
+  / applyPatch / parsePatch, so the vulnerable code path is never entered; no untrusted patch is
+  ever applied.
+- No fix available: diff 9.0.0 is the latest release and Xray reports no fixed version. Nothing
+  to bump to.
+- Re-check when jsdiff ships a patched release: at that point bump the dependency and remove this
+  entry rather than carrying it forward.
+
 # Only tolerate what has no fix. Xray's fixed_versions goes stale, so confirm against
 # the package's own release notes, not just the scan output.
