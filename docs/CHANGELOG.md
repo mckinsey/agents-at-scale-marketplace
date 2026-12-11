@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/mckinsey/agents-at-scale-marketplace/compare/marketplace-docs-v1.0.1...marketplace-docs-v1.0.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* remediate next Nov-2026 CVEs (XRAY-1201556) — bump to 15.5.29 + tolerate ([#523](https://github.com/mckinsey/agents-at-scale-marketplace/issues/523)) ([5d7ad8c](https://github.com/mckinsey/agents-at-scale-marketplace/commit/5d7ad8c574f6707134366f62496def38ba5da9b4))
+
 ## [1.0.1](https://github.com/mckinsey/agents-at-scale-marketplace/compare/marketplace-docs-v1.0.0...marketplace-docs-v1.0.1) (2026-12-10)
 
 

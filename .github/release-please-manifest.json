@@ -1,6 +1,6 @@
 {
-  ".": "1.0.1",
-  "docs": "1.0.1",
+  ".": "1.0.2",
+  "docs": "1.0.2",
   "services/langfuse": "0.1.6",
   "services/phoenix": "0.1.8",
   "services/a2a-inspector": "0.1.3",
