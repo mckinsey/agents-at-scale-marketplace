@@ -83,5 +83,34 @@ XRAY-1198291 - CVE-2026-147505 (diff / jsdiff 9.0.0)
 - Re-check when jsdiff ships a patched release: at that point bump the dependency and remove this
   entry rather than carrying it forward.
 
+XRAY-1201556 - no CVE assigned, GHSA-9qjw-9f8w-xv68 (next, < 16.4.1)
+- The November 2026 Next.js security batch: CVE-2026-119346 (HttpOnly cookies set via
+  NextResponse on Edge routes leak into the JS-readable x-middleware-set-cookie header),
+  CVE-2026-119347 (image optimizer processes an attacker SVG even with the default
+  dangerouslyAllowSVG: false), CVE-2026-119348 (response mixing between clients on a
+  self-hosted server behind a pipelining HTTP/1.1 reverse proxy). Reached in docs via
+  nextra / nextra-theme-docs -> next.
+- ALREADY ON THE VENDOR FIX FOR THE 15.x LINE: docs runs next 15.5.29, which is Vercel's
+  official November security release for the 15.x maintenance line (16.4.5 is the 16.x
+  equivalent) and patches all three advisories that affect 15.x. next 15 is security-
+  supported until 2027-01-31. Xray nonetheless reports fixed_versions [16.4.1] because this
+  violation sources a third-party repository advisory (oblien/openship) whose affected range
+  is a naive "< 16.4.1" that does not recognize the 15.x security backports — the stale
+  fixed_versions case this file warns about below (see XRAY-1061020). Staying on the patched
+  15.x line therefore cannot turn the scan green.
+- NO SAFE FIXED VERSION REACHABLE: the only version Xray accepts is next >= 16.4.1, a major
+  upgrade. next 16 breaks the docs build under the current nextra (4.6.1 peer-allows next
+  >=14 but prerender fails with "Invalid input: expected nonoptional, received undefined"
+  on static export; verified locally against next 16.4.6). There is no next version that is
+  both Xray-clean and buildable for this project today.
+- NOT REACHABLE regardless: docs/next.config.mjs sets output: 'export' with
+  images.unoptimized: true, published to GitHub Pages via upload-pages-artifact. There is no
+  Next.js server, no Edge runtime, no /_next/image optimizer route, and no reverse proxy in
+  the deployed artifact, so none of the three advisories (Edge cookie header / image
+  optimizer SVG / proxy response mixing) have a reachable code path. Same static-export
+  reachability class as XRAY-1061020.
+- Re-check when nextra ships a release that builds on next 16 (then bump next to >= 16.4.5
+  and remove this entry), or when Xray's advisory range starts recognizing the 15.x fix.
+
 # Only tolerate what has no fix. Xray's fixed_versions goes stale, so confirm against
 # the package's own release notes, not just the scan output.
