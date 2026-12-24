@@ -1,5 +1,7 @@
 # Lightweight Web Research MCP Server
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Minimal replacement for ubo-web-tools with ~100 lines of code.
 
 ## Features

@@ -1,5 +1,7 @@
 # A2A Inspector
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Debug and test A2A protocol agents in Kubernetes.
 
 ## Install

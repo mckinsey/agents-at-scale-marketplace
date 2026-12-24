@@ -1,5 +1,7 @@
 # Demo Namespaces
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Namespace manifests for Ark demo environments. Each file creates a Kubernetes namespace with labels and annotations used by the Ark landing page for demo discovery.
 
 ## How it works

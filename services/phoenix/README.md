@@ -1,5 +1,7 @@
 # Phoenix
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Phoenix observability for Ark AI agents.
 
 ## Quickstart

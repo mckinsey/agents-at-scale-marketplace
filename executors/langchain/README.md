@@ -1,5 +1,7 @@
 # LangChain Executor
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 LangChain-based execution engine for Ark agents with RAG support.
 
 ## Features

@@ -1,5 +1,7 @@
 # Ark Sandbox
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 > [!WARNING]
 > **This component is no longer maintained.** Ark Sandbox is unmaintained and will not receive further updates, bug fixes, or security patches. Use at your own risk.
 

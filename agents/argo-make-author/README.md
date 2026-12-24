@@ -1,5 +1,7 @@
 # Argo Make Author
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Conversational agent that authors Argo `WorkflowTemplate` resources composing
 generic Argo steps with your existing Ark agents, models, and teams. It grounds
 every query target on the live cluster and refuses to reference resources it

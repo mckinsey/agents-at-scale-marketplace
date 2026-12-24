@@ -23,6 +23,8 @@
 
 ---
 
+> **Maintenance status:** Only the [filesystem MCP server](./mcps/filesystem-mcp-server) is maintained. All other executors, services, MCP servers, agents, and demos are not maintained and are provided as-is.
+
 > **Part of the [Agents at Scale (Ark)](https://github.com/mckinsey/agents-at-scale-ark) Platform**
 > A curated collection of services, agents, and tools packaged as Helm charts with DevSpace support for seamless deployment and development.
 

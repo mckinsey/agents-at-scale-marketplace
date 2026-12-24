@@ -1,5 +1,7 @@
 # Kubernetes MCP Server
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Read-only [kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server) registered with Ark for grounding agents on cluster resources. Wraps the upstream chart and layers Ark configuration: read-only mode, namespace-scoped read-only RBAC, a `localhost-gateway` HTTPRoute, and an Ark `MCPServer` registration.
 
 ## Quickstart
