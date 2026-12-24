@@ -1,5 +1,7 @@
 # KYC Demo Bundle
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 KYC customer onboarding demo with file-based multi-agent workflows.
 
 ## What's Included

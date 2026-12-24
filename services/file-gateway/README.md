@@ -1,5 +1,7 @@
 # File Gateway
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 A file management system providing S3 file operations through a REST API and web UI.
 
 ## Services

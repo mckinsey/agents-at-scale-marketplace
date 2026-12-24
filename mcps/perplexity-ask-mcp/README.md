@@ -1,5 +1,7 @@
 # Perplexity Ask MCP Server
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Exposes the Perplexity API (conversational AI with real-time web search) as a single MCP tool.
 
 ## Features

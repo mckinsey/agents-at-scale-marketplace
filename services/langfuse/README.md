@@ -1,5 +1,7 @@
 # Langfuse Service
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 OSS LLM observability platform for tracking agent interactions.
 Self-hosted deployment with PostgreSQL, ClickHouse, and Redis.
 

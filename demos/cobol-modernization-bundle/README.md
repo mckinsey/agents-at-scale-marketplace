@@ -1,5 +1,7 @@
 # COBOL Modernization Bundle
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 COBOL modernization demo with agents for reverse engineering, pseudocode generation, Python conversion, and documentation.
 
 ## What's Included

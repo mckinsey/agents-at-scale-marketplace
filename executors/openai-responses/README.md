@@ -1,5 +1,7 @@
 # executor-openai-responses
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 An [Ark](https://github.com/mckinsey/agents-at-scale-ark) executor that routes agent queries to the [OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses).
 
 ## Why Responses API?

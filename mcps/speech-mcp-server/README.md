@@ -1,5 +1,7 @@
 # Speech MCP Server
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 Local audio transcription via OpenAI Whisper, exposed as an MCP tool over StreamableHTTP.
 
 ## Features

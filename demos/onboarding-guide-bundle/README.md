@@ -1,5 +1,7 @@
 # Onboarding Guide Bundle
 
+> **Not maintained.** Only the [filesystem MCP server](../../mcps/filesystem-mcp-server) is maintained in this marketplace. This item is not maintained and is provided as-is.
+
 An Argo workflow that turns **any public git URL** into three artifacts a new joiner actually needs: a structural `analysis.md`, a new-joiner `ONBOARDING.md`, and a `TICKET.md` proposing a good first issue. The demo spans three execution engines — **Claude Agent SDK** at both ends (clone + ticket), **OpenAI Responses** in the middle (live web research), and the built-in completions executor for analysis + writing.
 
 ## What's included
