@@ -5,6 +5,9 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: {{ include "file-gateway.pvcName" . }}
+  annotations:
+    # Never let a helm uninstall or an upgrade delete the stored files.
+    helm.sh/resource-policy: keep
   labels:
     {{- include "file-gateway.labels" . | nindent 4 }}
     app.kubernetes.io/component: storage

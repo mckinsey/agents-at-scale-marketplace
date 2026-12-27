@@ -10,6 +10,10 @@ storage:
   storageClassName: ""
   accessModes:
     - ReadWriteOnce
+  # Name of the claim holding the stored files. Empty means: reuse the claim this
+  # release already created (including the timestamped names older chart versions
+  # generated), and for a fresh install use "<fullname>-storage". Set it to pin a
+  # specific claim, e.g. to adopt a volume created by another release.
   pvcName: ""
 
 httpRoute:
