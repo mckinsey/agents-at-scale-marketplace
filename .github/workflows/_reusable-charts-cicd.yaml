@@ -36,6 +36,9 @@ jobs:
   test-deployment:
     name: Test Deployment - ${{ inputs.chart-name }}
     runs-on: ubuntu-24.04
+    env:
+      CHART_NAME: ${{ inputs.chart-name }}
+      CHART_NAMESPACE: ${{ inputs.chart-namespace }}
     if: ${{ inputs.run-deployment-test }}
     defaults:
       run:
@@ -62,7 +65,7 @@ jobs:
       - name: Create required namespaces
         run: |
           kubectl create namespace ark-system || true
-          kubectl create namespace ${{ inputs.chart-namespace }} || true
+          kubectl create namespace "$CHART_NAMESPACE" || true
 
       - name: Add Helm Repositories - ${{ inputs.chart-name }}
         run: |
@@ -88,21 +91,21 @@ jobs:
       - name: Test Helm Installation
         run: |
           helm dependency update chart/
-          helm install ${{ inputs.chart-name }}-test chart/ \
-            --namespace ${{ inputs.chart-namespace }} \
+          helm install "${CHART_NAME}-test" chart/ \
+            --namespace "$CHART_NAMESPACE" \
             --wait \
             --timeout 5m
 
       - name: Verify Deployment
         run: |
-          kubectl get pods -n ${{ inputs.chart-namespace }}
-          kubectl get svc -n ${{ inputs.chart-namespace }}
-          kubectl wait --for=condition=ready pod -l app.kubernetes.io/instance=${{ inputs.chart-name }}-test -n ${{ inputs.chart-namespace }} --timeout=300s
+          kubectl get pods -n "$CHART_NAMESPACE"
+          kubectl get svc -n "$CHART_NAMESPACE"
+          kubectl wait --for=condition=ready pod -l app.kubernetes.io/instance="${CHART_NAME}-test" -n "$CHART_NAMESPACE" --timeout=300s
 
       - name: Verify an upgrade keeps the persistent volume
         run: |
-          release=${{ inputs.chart-name }}-test
-          namespace=${{ inputs.chart-namespace }}
+          release="${CHART_NAME}-test"
+          namespace="$CHART_NAMESPACE"
           claims() {
             kubectl get pvc -n "$namespace" -l app.kubernetes.io/instance="$release" \
               -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.metadata.uid}{"\n"}{end}'
@@ -133,12 +136,15 @@ jobs:
       - name: Cleanup
         if: always()
         run: |
-          helm uninstall ${{ inputs.chart-name }}-test -n ${{ inputs.chart-namespace }} || true
-          kubectl delete namespace ${{ inputs.chart-namespace }} || true
+          helm uninstall "${CHART_NAME}-test" -n "$CHART_NAMESPACE" || true
+          kubectl delete namespace "$CHART_NAMESPACE" || true
 
   validate-chart:
     name: Validate Chart - ${{ inputs.chart-name }}
     runs-on: ubuntu-24.04
+    env:
+      CHART_NAME: ${{ inputs.chart-name }}
+      CHART_NAMESPACE: ${{ inputs.chart-namespace }}
     defaults:
       run:
         working-directory: ${{ inputs.chart-path }}
@@ -191,8 +197,8 @@ jobs:
 
       - name: Validate Helm Template Rendering - ${{ inputs.chart-name }}
         run: |
-          helm template ${{ inputs.chart-name }} chart/ \
-            --namespace ${{ inputs.chart-namespace }} \
+          helm template "$CHART_NAME" chart/ \
+            --namespace "$CHART_NAMESPACE" \
             --debug \
             --dry-run
 
@@ -229,6 +235,10 @@ jobs:
   attach-chart-to-release:
     name: Attach Chart to Release - ${{ inputs.chart-name }}
     runs-on: ubuntu-24.04
+    env:
+      CHART_NAME: ${{ inputs.chart-name }}
+      CHART_NAMESPACE: ${{ inputs.chart-namespace }}
+      RELEASE_TAG: ${{ inputs.release-tag }}
     needs: validate-chart
     if: ${{ inputs.release-tag != '' }}
     defaults:
@@ -248,8 +258,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RELEASE_TAG="${{ inputs.release-tag }}"
-          CHART_FILE=$(ls ${{ inputs.chart-name }}-*.tgz | head -n 1)
+          CHART_FILE=$(ls "${CHART_NAME}"-*.tgz | head -n 1)
           
           echo "Uploading $CHART_FILE to release $RELEASE_TAG"
           gh release upload "$RELEASE_TAG" "$CHART_FILE" --clobber
@@ -258,6 +267,11 @@ jobs:
   deploy-chart:
     name: Deploy Chart to Registry - ${{ inputs.chart-name }}
     runs-on: ubuntu-24.04
+    env:
+      CHART_NAME: ${{ inputs.chart-name }}
+      REPOSITORY: ${{ github.repository }}
+      REPO_OWNER: ${{ github.repository_owner }}
+      ACTOR: ${{ github.actor }}
     needs: validate-chart
     if: ${{ inputs.deploy-to-registry }}
     permissions:
@@ -286,15 +300,15 @@ jobs:
         run: |
           echo "Deploying Helm chart to container registry..."
           REGISTRY="ghcr.io"
-          CHART_REPO="${REGISTRY}/${{ github.repository_owner }}/$(echo '${{ github.repository }}' | cut -d'/' -f2)/charts"
+          CHART_REPO="${REGISTRY}/${REPO_OWNER}/$(echo "$REPOSITORY" | cut -d'/' -f2)/charts"
 
-          echo "User: ${{ github.actor }}"
+          echo "User: $ACTOR"
           echo "Registry: $REGISTRY"
           echo "Chart Repository: $CHART_REPO"
 
-          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login "$REGISTRY" --username "${{ github.actor }}" --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login "$REGISTRY" --username "$ACTOR" --password-stdin
 
-          CHART_FILE=$(ls ${{ inputs.chart-name }}-*.tgz | head -n 1)
+          CHART_FILE=$(ls "${CHART_NAME}"-*.tgz | head -n 1)
           echo "Pushing chart: $CHART_FILE"
 
           helm push "$CHART_FILE" "oci://${CHART_REPO}"
