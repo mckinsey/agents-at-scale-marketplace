@@ -112,14 +112,37 @@ Generate S3 secret access key - autogenerate if empty
 {{- end }}
 
 {{/*
-PVC name - use provided name or generate with timestamp suffix
+PVC name.
+
+An explicit storage.pvcName always wins. Otherwise reuse the claim this release
+already created, so an upgrade keeps the volume it was using, and fall back to a
+stable "<fullname>-storage" name for a fresh install.
+
+Reusing the existing claim matters because earlier chart versions appended a
+render timestamp to the name: every render produced a different claim, so each
+`helm upgrade` (including the one `ark install` runs) pointed the pods at a new,
+empty volume and dropped the old one along with the stored files.
 */}}
 {{- define "file-gateway.pvcName" -}}
 {{- if .Values.storage.pvcName }}
 {{- .Values.storage.pvcName }}
 {{- else }}
-{{- $timestamp := now | date "20060102150405" }}
-{{- printf "%s-storage-%s" (include "file-gateway.fullname" .) $timestamp }}
+{{- $fullname := include "file-gateway.fullname" . }}
+{{- $existing := list }}
+{{- $claims := lookup "v1" "PersistentVolumeClaim" .Release.Namespace "" }}
+{{- if $claims }}
+{{- $prefix := printf "%s-storage-" $fullname }}
+{{- range $claim := $claims.items }}
+{{- if hasPrefix $prefix $claim.metadata.name }}
+{{- $existing = append $existing $claim.metadata.name }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if $existing }}
+{{- sortAlpha $existing | last }}
+{{- else }}
+{{- printf "%s-storage" $fullname | trunc 63 | trimSuffix "-" }}
+{{- end }}
 {{- end }}
 {{- end }}
 

@@ -99,6 +99,37 @@ jobs:
           kubectl get svc -n ${{ inputs.chart-namespace }}
           kubectl wait --for=condition=ready pod -l app.kubernetes.io/instance=${{ inputs.chart-name }}-test -n ${{ inputs.chart-namespace }} --timeout=300s
 
+      - name: Verify an upgrade keeps the persistent volume
+        run: |
+          release=${{ inputs.chart-name }}-test
+          namespace=${{ inputs.chart-namespace }}
+          claims() {
+            kubectl get pvc -n "$namespace" -l app.kubernetes.io/instance="$release" \
+              -o jsonpath='{range .items[*]}{.metadata.name}{" "}{.metadata.uid}{"\n"}{end}'
+          }
+          before=$(claims)
+          if [ -z "$before" ]; then
+            echo "Release $release has no persistent volume claims, nothing to check"
+            exit 0
+          fi
+          echo "Claims before the upgrade:"
+          echo "$before"
+          # Any new revision re-renders the chart, which is where a render-time
+          # value in a claim name would silently replace the volume.
+          helm upgrade "$release" chart/ \
+            --namespace "$namespace" \
+            --wait \
+            --timeout 5m \
+            --set ci.upgrade-check="$(date +%s)"
+          after=$(claims)
+          echo "Claims after the upgrade:"
+          echo "$after"
+          if [ "$before" != "$after" ]; then
+            echo "::error::A helm upgrade replaced the release's persistent volume"
+            exit 1
+          fi
+          echo "Claims survived the upgrade unchanged"
+
       - name: Cleanup
         if: always()
         run: |
@@ -164,6 +195,20 @@ jobs:
             --namespace ${{ inputs.chart-namespace }} \
             --debug \
             --dry-run
+
+      - name: Run Chart Tests - ${{ inputs.chart-name }}
+        run: |
+          shopt -s nullglob
+          tests=(chart/tests/*.sh)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "No chart tests in chart/tests"
+            exit 0
+          fi
+          for test in "${tests[@]}"; do
+            echo "::group::${test}"
+            bash "$test"
+            echo "::endgroup::"
+          done
 
       - name: Upload Helm Chart - ${{ inputs.chart-name }}
         if: ${{ inputs.upload-artifact || inputs.deploy-to-registry }}
